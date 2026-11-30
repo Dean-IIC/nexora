@@ -39,7 +39,7 @@ export default function HomePage() {
         <SectionHeading eyebrow="Timeline" title={<span id="timeline-heading">Key dates</span>} />
         <Milestones />
       </section>
-      <Organisers />
+      <Organisers showVolunteers />
       <PartnerStrip />
       <CtaBand />
     </>
