@@ -31,9 +31,9 @@ export function TrackRules() {
               {t.sections.map((sec) => (
                 <div key={sec.title}>
                   <h3 className="font-semibold">{sec.title}</h3>
-                  <ul className={cn("mt-2 list-disc space-y-2 pl-5 text-sm text-muted-foreground", iot ? "marker:text-iot" : "marker:text-cyber")}>
+                  <ol className={cn("mt-2 list-decimal space-y-2 pl-5 text-sm text-muted-foreground", iot ? "marker:text-iot" : "marker:text-cyber")}>
                     {sec.items.map((item) => <li key={item}>{item}</li>)}
-                  </ul>
+                  </ol>
                 </div>
               ))}
             </div>

@@ -143,27 +143,65 @@ export const trackRules: { track: TrackSlug; title: string; sections: { title: s
     title: "Cyber Security rules",
     sections: [
       {
-        title: "Ethical conduct",
+        title: "Authorized testing",
         items: [
-          "Test only systems you own or targets provided by the organisers.",
-          "Attacking the venue network, other teams, partners or any third-party system leads to immediate disqualification.",
-          "Do not create, share or run malware outside an isolated environment.",
+          "Participants may test, scan and exploit only the systems, applications and challenge environments explicitly provided by the organizers.",
+          "Attacking or accessing anything outside the authorized competition scope, including college networks and event infrastructure, is strictly prohibited.",
         ],
       },
       {
-        title: "Data & disclosure",
+        title: "CTF competition rules",
         items: [
-          "Use only public, synthetic or organiser-provided datasets; never real personal data.",
-          "Report any real vulnerability you find to the organisers privately — do not publish it.",
-          "All work must comply with Indian law, including the Information Technology Act, 2000.",
+          "All challenges must be solved and flags submitted through the official CTFd platform within the competition period.",
+          "Participants must use the specified flag format: ZDA{...}.",
+          "Participants may collaborate only with their registered teammates. Sharing flags, solutions or hints with other teams during the competition is prohibited.",
+          "Sharing accounts, creating multiple accounts or attempting to manipulate scores and submissions is prohibited.",
         ],
       },
       {
-        title: "Demo & judging",
+        title: "Device restrictions",
         items: [
-          "Present a clear threat model: what you defend, against whom, and how.",
-          "Attack demonstrations must run in a sandbox or on organiser-provided targets.",
-          "Your solution must have a defensive outcome, even if it uses offensive techniques.",
+          "Mobile phones must remain switched off or stored as instructed by the organizers throughout official competition hours.",
+          "Participants may use their laptops and approved cybersecurity tools. Unauthorized USB devices, hotspots and communication equipment are prohibited.",
+        ],
+      },
+      {
+        title: "AI and external assistance",
+        items: [
+          "Using AI tools such as ChatGPT, Gemini, Claude or similar services to obtain challenge solutions, flags, hints or scripts is prohibited.",
+          "Participants must not seek live solutions or assistance from people or online communities outside their registered teams, including through VPNs or alternative networks.",
+        ],
+      },
+      {
+        title: "Network and system security",
+        items: [
+          "DoS, DDoS, network flooding, malware deployment and attacks intended to disrupt services are strictly prohibited.",
+          "Participants must not access other teams' systems, challenge environments, files or network traffic without authorization.",
+          "Attempts to bypass challenge isolation, access the hosting server or interfere with the CTF platform are prohibited.",
+        ],
+      },
+      {
+        title: "Tools and challenge files",
+        items: [
+          "Standard cybersecurity tools such as Nmap, Wireshark, Burp Suite, Gobuster and CyberChef may be used for authorized challenges.",
+          "Automated scripts are permitted as long as they do not disrupt competition services.",
+          "Participants may download and analyze only the challenge files and artifacts provided by the organizers.",
+        ],
+      },
+      {
+        title: "Technical viva",
+        items: [
+          "Shortlisted teams may be required to attend a technical viva to explain their challenge-solving methods, tools and findings.",
+          "Participants may be asked to demonstrate how they solved selected challenges.",
+        ],
+      },
+      {
+        title: "Technical issues and violations",
+        items: [
+          "Participants must report technical issues, exposed flags or vulnerabilities to the technical team immediately.",
+          "Participants must not exploit platform errors or challenge misconfigurations to gain unauthorized points.",
+          "The technical team may monitor platform activity and investigate suspicious behavior.",
+          "Violations may result in warnings, suspension or disqualification following review by the organizing committee.",
         ],
       },
     ],
