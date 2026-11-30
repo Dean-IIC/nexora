@@ -66,7 +66,7 @@ export const facultyOrganisers: Person[] = [
   { name: "Dr. Abdul Azeez", role: "Faculty Organiser", photo: "/team/dr-abdul-azeez.webp" },
   { name: "Prof. Noor Ayesha", role: "Faculty Organiser", photo: "/team/prof-noor-ayesha.webp" },
   { name: "Dr. Hashinur Islam", role: "Faculty Organiser", photo: "/team/dr-hashinur-islam.webp" },
-  { name: "Dr. Roshan Zameer", role: "Faculty Organiser" },
+  { name: "Dr. Roshan Zameer", role: "Faculty Organiser", photo: "/team/dr-roshan-zameer.webp" },
   { name: "Prof. Afreen Kubra", role: "Faculty Organiser", photo: "/team/prof-afreen.webp" },
   { name: "Prof. Nelvita Fernandes", role: "Faculty Organiser", photo: "/team/prof-nelvita.webp" },
   { name: "Prof. Saroja J N", role: "Faculty Organiser", photo: "/team/prof-saroja.webp" },
