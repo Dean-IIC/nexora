@@ -96,9 +96,9 @@ export const studentOrganisers: Person[] = [
   { name: "Mr. Mateen U S", role: "Student Organiser", photo: "/team/mateen-u-s.webp" },
   { name: "Ms. Ziya Fatima", role: "Student Organiser", photo: "/team/ziyafatima-mallur.webp" },
   { name: "Mr. Mohammed Ikram", role: "Student Organiser", photo: "/team/mohammed-ikram.webp" },
-  { name: "Mr. Sai Charan", role: "Student Organiser" },
-  { name: "Ms. Chrysolite", role: "Student Organiser" },
-  { name: "Mr. Mohammed Afnan", role: "Student Organiser" },
+  { name: "Mr. Sai Charan", role: "Student Organiser", photo: "/team/sai-charan.webp" },
+  { name: "Ms. Chrysolite", role: "Student Organiser", photo: "/team/chrysolite.webp" },
+  { name: "Mr. Mohammed Afnan", role: "Student Organiser", photo: "/team/mohammed-afnan.webp" },
   { name: "Mr. Sakib", role: "Student Organiser", photo: "/team/sakib.webp" },
 ];
 
@@ -137,11 +137,11 @@ export const volunteers: Person[] = [
   { name: "Karpaswamy", role: "Student Coordinator" },
   { name: "Mubasshira", role: "Student Coordinator" },
   { name: "Jayesh", role: "Student Coordinator" },
-  { name: "Gagan", role: "Student Coordinator" },
+  { name: "Gagan", role: "Student Coordinator", photo: "/team/gagan.webp" },
   { name: "Rohith", role: "Student Coordinator" },
   { name: "Shaistha", role: "Student Coordinator" },
   { name: "Nisha", role: "Student Coordinator" },
-  { name: "Munavvara", role: "Student Coordinator" },
+  { name: "Munavvara", role: "Student Coordinator", photo: "/team/munavvara.webp" },
   { name: "Poorvika", role: "Student Coordinator" },
   { name: "Munazza", role: "Student Coordinator" },
 ];
