@@ -19,7 +19,7 @@ export type Database = {
           track: Database["public"]["Enums"]["hackathon_track"];
           team_size: number;
           members: string[];
-          problem_statement: string;
+          problem_statement: string | null;
           idea_abstract: string;
           github_url: string | null;
           agreed_to_rules: boolean;
@@ -35,7 +35,7 @@ export type Database = {
           track: Database["public"]["Enums"]["hackathon_track"];
           team_size: number;
           members?: string[];
-          problem_statement: string;
+          problem_statement?: string | null;
           idea_abstract: string;
           github_url?: string | null;
           agreed_to_rules: boolean;

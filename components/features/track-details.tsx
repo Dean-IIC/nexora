@@ -1,16 +1,9 @@
 import { CheckCircle2 } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import type { Track } from "@/lib/data/tracks";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
-
-const diffStyle = {
-  Intermediate: "border-emerald-500/30 text-emerald-600 dark:text-emerald-400",
-  Advanced: "border-amber-500/30 text-amber-600 dark:text-amber-400",
-  Expert: "border-rose-500/30 text-rose-600 dark:text-rose-400",
-} as const;
 
 export function FocusAreas({ track }: { track: Track }) {
   return (
@@ -25,35 +18,6 @@ export function FocusAreas({ track }: { track: Track }) {
           </Card>
         ))}
       </div>
-    </section>
-  );
-}
-
-export function ProblemStatements({ track }: { track: Track }) {
-  return (
-    <section id="problems" aria-labelledby="problems-title" className="scroll-mt-24 space-y-8">
-      <SectionHeading
-        eyebrow="Problem statements"
-        title={<span id="problems-title">Pick your challenge</span>}
-        description="Choose one statement when you register. Full briefs and datasets are released at the opening ceremony."
-        align="left"
-      />
-      <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {track.problems.map((p) => (
-          <li key={p.id}>
-            <Card className="h-full transition-colors hover:border-primary/40">
-              <CardHeader>
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant={track.accent}>{p.id}</Badge>
-                  <Badge variant="outline" className={diffStyle[p.difficulty]}>{p.difficulty}</Badge>
-                </div>
-                <CardTitle className="mt-2">{p.title}</CardTitle>
-              </CardHeader>
-              <CardDescription>{p.summary}</CardDescription>
-            </Card>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

@@ -21,7 +21,7 @@ const pillars = [
   { Icon: Cpu, title: "Edge-first thinking", text: "Billions of devices now compute at the edge. We want builders who can make them smarter, faster and leaner." },
   { Icon: ShieldCheck, title: "Security by design", text: "Every connected device is an attack surface. Defence must be engineered in, not bolted on." },
   { Icon: Users, title: "Industry × academia", text: "Mentors and judges from IEEE CASS, C-DAC and DEFSEC work side by side with student teams." },
-  { Icon: Lightbulb, title: "Real problems", text: "Problem statements come from real deployments — grids, farms, factories and SOCs." },
+  { Icon: Lightbulb, title: "Real-world focus", text: "Challenges are built around real deployments — grids, farms, factories and SOCs." },
 ];
 
 /** About page order: Nexora 2.0 → HKBK → our leaders → AIML dept → ECE dept → organisers → volunteers → ceremonies. */
@@ -44,7 +44,7 @@ export default function AboutPage() {
             <p>
               The first edition proved that students can ship serious prototypes in a day. For 2.0 we split the event into
               two focused tracks — <span className="text-iot">Edge IoT</span> and <span className="text-cyber">Cyber Security</span> —
-              so every team gets specialist mentors, sharper problem statements and track-specific judging.
+              so every team gets specialist mentors and track-specific judging.
             </p>
             <p>The two tracks share one stage: the most connected device is only as good as its weakest defence.</p>
           </div>

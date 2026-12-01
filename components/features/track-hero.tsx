@@ -32,7 +32,7 @@ export function TrackHero({ track }: { track: Track }) {
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <a href="#problems">View problem statements</a>
+              <Link href={`/rules#rules-${track.slug}`}>Read the track rules</Link>
             </Button>
           </div>
         </div>

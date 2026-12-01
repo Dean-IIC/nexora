@@ -43,7 +43,7 @@ export function TrackCard({ track }: { track: Track }) {
         ))}
       </ul>
       <p className="mt-6 font-mono text-xs text-muted-foreground">
-        Lead collaborator: <span className="text-foreground">{track.leadPartner}</span> · {track.problems.length} problem statements
+        Lead collaborator: <span className="text-foreground">{track.leadPartner}</span>
       </p>
     </Link>
   );

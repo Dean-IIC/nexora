@@ -17,7 +17,6 @@ export function TrackFields({
   onTrackChange: (t: TrackSlug | "") => void;
   errors: Errors;
 }) {
-  const problems = tracks.find((t) => t.slug === track)?.problems ?? [];
 
   return (
     <>
@@ -50,16 +49,6 @@ export function TrackFields({
         {errors?.track?.[0] && <p className="mt-2 text-xs text-destructive">{errors.track[0]}</p>}
       </fieldset>
 
-      <FormField id="problemStatement" label="Problem statement" required errors={errors?.problemStatement} className="sm:col-span-2">
-        {(p) => (
-          <NativeSelect {...p} name="problemStatement" required disabled={!track} defaultValue="" key={track}>
-            <option value="" disabled>{track ? "Choose a problem statement" : "Select a track first"}</option>
-            {problems.map((ps) => (
-              <option key={ps.id} value={ps.id}>{ps.id} — {ps.title}</option>
-            ))}
-          </NativeSelect>
-        )}
-      </FormField>
 
       <FormField id="ideaAbstract" label="Idea abstract" required hint="50–1500 characters. What will you build and why?" errors={errors?.ideaAbstract} className="sm:col-span-2">
         {(p) => <Textarea {...p} name="ideaAbstract" rows={5} minLength={50} maxLength={1500} required />}

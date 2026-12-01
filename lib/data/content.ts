@@ -34,7 +34,7 @@ export const partners: Partner[] = [
     name: "DEFSEC",
     role: "Security Collaborator — Cyber Security",
     description:
-      "DEFSEC brings defensive-security practitioners who design the Cyber Security problem statements, run the CTF side quest and judge the security track.",
+      "DEFSEC brings defensive-security practitioners who run the Cyber Security track's CTF, mentor teams and judge the security track.",
     tracks: ["cyber-security"],
     logo: logos.defsec,
   },
@@ -143,14 +143,14 @@ export const trackRules: { track: TrackSlug; title: string; sections: { title: s
     title: "Cyber Security rules",
     sections: [
       {
-        title: "Authorized testing",
+        title: "Authorized Testing",
         items: [
           "Participants may test, scan and exploit only the systems, applications and challenge environments explicitly provided by the organizers.",
           "Attacking or accessing anything outside the authorized competition scope, including college networks and event infrastructure, is strictly prohibited.",
         ],
       },
       {
-        title: "CTF competition rules",
+        title: "CTF Competition Rules",
         items: [
           "All challenges must be solved and flags submitted through the official CTFd platform within the competition period.",
           "Participants must use the specified flag format: ZDA{...}.",
@@ -159,21 +159,21 @@ export const trackRules: { track: TrackSlug; title: string; sections: { title: s
         ],
       },
       {
-        title: "Device restrictions",
+        title: "Device Restrictions",
         items: [
           "Mobile phones must remain switched off or stored as instructed by the organizers throughout official competition hours.",
           "Participants may use their laptops and approved cybersecurity tools. Unauthorized USB devices, hotspots and communication equipment are prohibited.",
         ],
       },
       {
-        title: "AI and external assistance",
+        title: "AI and External Assistance",
         items: [
           "Using AI tools such as ChatGPT, Gemini, Claude or similar services to obtain challenge solutions, flags, hints or scripts is prohibited.",
           "Participants must not seek live solutions or assistance from people or online communities outside their registered teams, including through VPNs or alternative networks.",
         ],
       },
       {
-        title: "Network and system security",
+        title: "Network and System Security",
         items: [
           "DoS, DDoS, network flooding, malware deployment and attacks intended to disrupt services are strictly prohibited.",
           "Participants must not access other teams' systems, challenge environments, files or network traffic without authorization.",
@@ -181,7 +181,7 @@ export const trackRules: { track: TrackSlug; title: string; sections: { title: s
         ],
       },
       {
-        title: "Tools and challenge files",
+        title: "Tools and Challenge Files",
         items: [
           "Standard cybersecurity tools such as Nmap, Wireshark, Burp Suite, Gobuster and CyberChef may be used for authorized challenges.",
           "Automated scripts are permitted as long as they do not disrupt competition services.",
@@ -189,14 +189,14 @@ export const trackRules: { track: TrackSlug; title: string; sections: { title: s
         ],
       },
       {
-        title: "Technical viva",
+        title: "Technical Viva",
         items: [
           "Shortlisted teams may be required to attend a technical viva to explain their challenge-solving methods, tools and findings.",
           "Participants may be asked to demonstrate how they solved selected challenges.",
         ],
       },
       {
-        title: "Technical issues and violations",
+        title: "Technical Issues and Violations",
         items: [
           "Participants must report technical issues, exposed flags or vulnerabilities to the technical team immediately.",
           "Participants must not exploit platform errors or challenge misconfigurations to gain unauthorized points.",

@@ -1,9 +1,5 @@
 import { z } from "zod";
 
-import { tracks } from "@/lib/data/tracks";
-
-const problemIds = tracks.flatMap((t) => t.problems.map((p) => p.id));
-
 export const registrationSchema = z
   .object({
     teamName: z.string().trim().min(2, "Team name is too short").max(60),
@@ -17,7 +13,6 @@ export const registrationSchema = z
     track: z.enum(["edge-iot", "cyber-security"], { message: "Choose a track" }),
     teamSize: z.coerce.number().int().min(2, "Teams need at least 2 members").max(4, "Teams can have at most 4 members"),
     members: z.array(z.string().trim().max(80)).max(3),
-    problemStatement: z.string().refine((v) => problemIds.includes(v), "Choose a problem statement"),
     ideaAbstract: z.string().trim().min(50, "Abstract must be at least 50 characters").max(1500),
     githubUrl: z
       .string()
@@ -29,10 +24,6 @@ export const registrationSchema = z
     agreedToRules: z.literal("on", { message: "You must accept the rules and code of conduct" }),
   })
   .superRefine((data, ctx) => {
-    const prefix = data.track === "edge-iot" ? "IOT-" : "CYB-";
-    if (!data.problemStatement.startsWith(prefix)) {
-      ctx.addIssue({ code: "custom", path: ["problemStatement"], message: "This problem statement belongs to the other track" });
-    }
     const filled = data.members.filter(Boolean).length;
     if (filled !== data.teamSize - 1) {
       ctx.addIssue({ code: "custom", path: ["members"], message: `Add ${data.teamSize - 1} teammate name(s) for a team of ${data.teamSize}` });

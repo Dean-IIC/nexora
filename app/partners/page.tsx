@@ -18,7 +18,7 @@ export default function PartnersPage() {
         as="h1"
         eyebrow="Partners"
         title="Built with the best"
-        description="Organised by HKBK College of Engineering in association with IEEE Bangalore Chapter. Our collaborators design problem statements, mentor teams and sit on the jury."
+        description="Organised by HKBK College of Engineering in association with IEEE Bangalore Chapter. Our collaborators mentor teams and sit on the jury."
       />
       <div className="grid gap-6 md:grid-cols-2">
         {partners.map((p) => (
