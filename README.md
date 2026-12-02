@@ -57,3 +57,21 @@ marks of their owners; use them only with the organisations' consent and do not 
 Logo metadata lives in `lib/data/logos.ts`.
 
 `public/team/` holds people photos (512px WebP); assign them in `lib/data/people.ts`.
+
+## Deploying
+
+The Vercel project is linked to this GitHub repo: every push builds and deploys automatically.
+`main` mirrors the working branch (`claude/serene-ritchie-de3grq`). To change the production
+branch, set the repo's default branch in GitHub (Settings → Branches), then Vercel → Settings → Git → Production Branch.
+
+Environment variables (Vercel → Settings → Environment Variables):
+
+| Name | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public address used for link previews and the sitemap. Currently the vercel.app address; change it to `https://nexora.hkbkce.in` once that domain is connected. |
+| `POST_EVENT_FROM` | Optional. ISO date that switches the site to "event over" mode (default `2026-12-13T00:00:00+05:30`). Pages re-render hourly, so no redeploy is needed. |
+
+## Print assets
+
+`print-assets/badges/` holds the badge PDFs (participant, volunteer, organizer): A4, 3 × 3 per sheet, 54 × 86 mm cards with
+3 mm bleed and trim ticks; page 1 = fronts, page 2 = backs (print double-sided, flip on the long edge).
