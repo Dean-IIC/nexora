@@ -3,7 +3,7 @@
 Website for **Nexora 2.0**, a 24-hour hackathon on **Cyber Security & Edge IoT**, 11–12 December 2026,
 organised with **IEEE CASS**, **C-DAC** and **DEFSEC**.
 
-Built with Next.js 15 (App Router), React 19, Tailwind CSS v4, shadcn/ui-style primitives and Supabase.
+Built with Next.js 15 (App Router), React 19, Tailwind CSS v4, and shadcn/ui-style primitives.
 
 ## Pages
 
@@ -19,8 +19,8 @@ Built with Next.js 15 (App Router), React 19, Tailwind CSS v4, shadcn/ui-style p
 | `/partners` | IEEE CASS, C-DAC, DEFSEC + sponsorship CTA |
 | `/rules` | Eligibility, building, security conduct, judging, code of conduct |
 | `/faq` | Accordion FAQ |
-| `/register` | Team registration (Server Action → Supabase) |
-| `/contact` | Contact form (Server Action → Supabase) |
+| `/register` | Registration via the official Google Form (embedded + open-in-new-tab button) |
+| `/contact` | Contact details and an email button |
 
 ## Editing content
 
@@ -35,29 +35,17 @@ Values marked `TODO` (venue, deadline, contact details, prize amounts) are place
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in Supabase URL + anon key
+cp .env.example .env.local   # optional: set NEXT_PUBLIC_SITE_URL
 npm run dev
 ```
-
-### Supabase
-
-1. Create a project and run `supabase/migrations/20261125000000_init.sql` (SQL editor or `supabase db push`).
-2. Put the project URL and **anon** key in `.env.local`.
-
-RLS is enabled: the public role can only `INSERT` registrations and contact messages; nothing is readable
-through the public API. View submissions in the Supabase dashboard. Duplicate team names / lead emails are
-rejected by unique indexes. Without env vars the site still builds and the forms show a friendly
-"not configured" message.
 
 ## Structure
 
 ```
 app/                    routes, layout, loading/error/not-found, sitemap, robots
-actions/                Server Actions (register, contact)
 components/ui/          shadcn/ui primitives
 components/features/    assembled sections, forms, graphics/ (custom animated SVGs)
-lib/                    utils, site config, data, validations (zod), supabase client + types
-supabase/migrations/    database schema + RLS policies
+lib/                    utils, site config (incl. registration form URL), data
 ```
 
 ## Logos & photos
