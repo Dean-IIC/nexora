@@ -45,7 +45,11 @@ export function TrackHero({ track }: { track: Track }) {
           )}
           <p className={cn("flex w-fit items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium", isIoT ? "border-iot/30 bg-iot-soft" : "border-cyber/30 bg-cyber-soft")}>
             <Lightbulb className={cn("size-4 shrink-0", isIoT ? "text-iot" : "text-cyber")} aria-hidden />
-            {siteConfig.problemStatementNote}
+            {isIoT ? (
+              <a href="#problem-statements" className="underline-offset-4 hover:underline">View the four Edge IoT problem statements ↓</a>
+            ) : (
+              siteConfig.problemStatementNote
+            )}
           </p>
         </div>
         <div className="mx-auto w-full max-w-md">

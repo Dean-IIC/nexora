@@ -54,7 +54,7 @@ export const prizes = {
 export const faqs: { q: string; a: string }[] = [
   { q: "Who can participate?", a: "Undergraduate and postgraduate students from any recognised institution in India. Teams may be inter-college." },
   { q: "What is the team size?", a: "2 to 4 members. Solo entries are not accepted, but you can find teammates in our community channel." },
-  { q: "When will the problem statements be released?", a: "Problem statements will be revealed on the day of the hackathon, at the venue. Pick your track when you register; you'll get the challenges once the hackathon begins." },
+  { q: "When will the problem statements be released?", a: "Edge IoT problem statements are published on the Edge IoT track page. Cyber Security problem statements will be revealed on the day of the hackathon, at the venue." },
   { q: "Is there a registration fee?", a: "Yes — the registration fee is ₹800 per team. Meals, snacks and a workspace are provided during the event." },
   { q: "Can we switch tracks after registering?", a: "Yes, until registration closes. After shortlisting, your track is locked." },
   { q: "Do we need our own hardware for the Edge IoT track?", a: "Yes — bring your own laptops, development boards, sensors and chargers. The venue provides power and Wi-Fi. Simulated prototypes (Wokwi, Proteus, Edge Impulse) are accepted if hardware is not available, but working hardware scores higher." },

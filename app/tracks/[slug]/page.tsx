@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 import { CtaBand } from "@/components/features/cta-band";
 import { PageShell } from "@/components/features/section-heading";
+import { EdgeIotProblems } from "@/components/features/edge-iot-problems";
 import { EdgeIotExpectations, EdgeIotKeyDetails, EdgeIotOverview, EdgeIotRules, EdgeIotWhyJoin } from "@/components/features/edge-iot-sections";
 import { FocusAreas, JudgingAndStack } from "@/components/features/track-details";
 import { TrackHero } from "@/components/features/track-hero";
@@ -38,6 +39,7 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
           </>
         )}
         <FocusAreas track={track} />
+        {track.slug === "edge-iot" && <EdgeIotProblems />}
         <JudgingAndStack track={track} />
         {track.slug === "edge-iot" && (
           <>

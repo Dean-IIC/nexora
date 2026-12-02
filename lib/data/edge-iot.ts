@@ -44,7 +44,7 @@ export const edgeIotOverview = {
     { label: "Venue", value: "HKBK College of Engineering, Bengaluru" },
   ],
   howToParticipate: [
-    "Problem statements will be revealed on the day of the hackathon.",
+    "Each team works on one of the four problem statements listed below.",
     "Teams must build their project-specific implementation during the 24-hour hackathon. Prior planning and familiarisation with tools and components are permitted, but pre-built project solutions are not.",
     "The minimum requirements of the selected challenge are mandatory. Additional scope is optional and should be attempted only after the minimum prototype works.",
     "All teams will be evaluated using the same judging rubric and weightage.",
@@ -109,5 +109,129 @@ export const edgeIotRules: { title: string; items: string[] }[] = [
       "Every participant who completes the hackathon will receive a participation certificate. Winning teams will receive merit certificates.",
       "The organisers reserve the right to make necessary operational changes; any changes will be communicated to participants.",
     ],
+  },
+];
+
+export type EdgeProblem = {
+  id: string;
+  kind: "Hardware" | "Software";
+  title: string;
+  domain: string;
+  sdgs: string;
+  scenario: string;
+  challenge: string;
+  requirements: string[];
+  toolsLabel: string;
+  tools: string;
+  minimumDemo: string;
+  extension: string;
+};
+
+/** Edge IoT problem statements (handbook section 3). */
+export const edgeIotProblems: EdgeProblem[] = [
+  {
+    id: "EDGE-HW-01",
+    kind: "Hardware",
+    title: "Intelligent Energy Waste Detection and Automatic Load Management",
+    domain: "Intelligent sensing, embedded control and energy efficiency",
+    sdgs: "SDG 7 – Affordable and Clean Energy; SDG 12 – Responsible Consumption and Production",
+    scenario:
+      "Electrical equipment in educational institutions and commercial buildings may remain switched on unnecessarily. Abnormal operating conditions, such as excessive current draw or an unexpected change in load behaviour, may go unnoticed and lead to energy wastage or equipment damage.",
+    challenge:
+      "Design and develop an embedded energy-monitoring system that measures the electrical parameters of a low-voltage DC appliance, identifies abnormal consumption locally and activates an alert or load-control response.",
+    requirements: [
+      "Measure voltage and current, and calculate power consumption for a low-voltage DC load.",
+      "Establish a baseline or normal operating range for the selected load.",
+      "Detect at least TWO abnormal operating conditions. Examples include overload, unusually high current, or a significant deviation from the baseline.",
+      "Process the readings locally on the microcontroller; continuous cloud connectivity must not be required for detection.",
+      "Generate a visible or audible alert when an abnormal condition is detected.",
+      "Demonstrate a controlled response, such as switching off a low-voltage load through a suitable relay or MOSFET driver, or activating a clear warning state.",
+      "Display live readings and system status using a local display or dashboard.",
+    ],
+    toolsLabel: "Suggested components",
+    tools:
+      "ESP32 development board; INA219 voltage/current sensor (preferred) or ACS712 current sensor; 12 V DC bulb, small DC fan or motor as the test load; relay module or suitable MOSFET driver; OLED/LCD display; buzzer; LEDs; breadboard; jumper wires; and a suitable low-voltage DC supply.",
+    minimumDemo:
+      "A working prototype that displays voltage, current and power; demonstrates normal and at least two abnormal test conditions; generates a local alert; and demonstrates the load-control or warning response. Teams must show the test conditions and the system response to the jury.",
+    extension: "Log energy usage locally and estimate avoidable energy consumption or potential savings when the abnormal condition is corrected.",
+  },
+  {
+    id: "EDGE-HW-02",
+    kind: "Hardware",
+    title: "Intelligent Water Management and Leak Detection System",
+    domain: "Sensor fusion, embedded decision-making and water conservation",
+    sdgs: "SDG 6 – Clean Water and Sanitation; SDG 12 – Responsible Consumption and Production",
+    scenario:
+      "Water may be wasted in buildings and institutions due to overflowing storage tanks, unnoticed leakage or inefficient pumping. Manual monitoring may not identify abnormal flow or stop a pump at the right time.",
+    challenge:
+      "Develop an embedded water-management prototype that monitors tank level, detects a simulated leakage or abnormal-flow condition and controls a low-voltage pump using local decision-making.",
+    requirements: [
+      "Measure and display the water level in a model storage tank or container.",
+      "Monitor water flow using a flow sensor, or demonstrate a clearly defined sensor-based leakage condition.",
+      "Detect at least TWO conditions from the following: low tank level, high/full tank level, abnormal flow or simulated leakage.",
+      "Generate a local alert when an abnormal condition is detected.",
+      "Automatically control a low-voltage DC mini pump based on predefined tank-level conditions.",
+      "Perform the core monitoring and control locally without depending on continuous cloud connectivity.",
+      "Demonstrate the system using a safe tabletop setup with water contained in a suitable vessel.",
+    ],
+    toolsLabel: "Suggested components",
+    tools:
+      "ESP32 or Arduino Uno; HC-SR04 ultrasonic sensor for tank-level measurement; YF-S201 or equivalent water-flow sensor; water-leak detection sensor (or a clearly explained simulated leakage input); 5 V mini DC water pump; relay module or MOSFET driver; buzzer; OLED/LCD; water container; tubing; breadboard; jumper wires; and a separate suitable low-voltage pump supply.",
+    minimumDemo:
+      "A working tabletop prototype that displays tank level, identifies at least two defined abnormal conditions, raises an alert and controls the mini pump. The team must demonstrate the normal condition and the abnormal test cases.",
+    extension: "Estimate water consumption or water wastage prevented, add a manual override, or display a simple water-use history.",
+  },
+  {
+    id: "EDGE-HW-03",
+    kind: "Hardware",
+    title: "Smart Waste Segregation and Resource Recovery System",
+    domain: "Intelligent sensing, embedded actuation and waste management",
+    sdgs: "SDG 11 – Sustainable Cities and Communities; SDG 12 – Responsible Consumption and Production",
+    scenario:
+      "When waste is not segregated at the source, recycling and responsible disposal become difficult. Manual segregation is time-consuming, and bins may overflow before collection.",
+    challenge:
+      "Build a miniature smart waste-segregation system that uses sensors to identify at least two basic waste categories, directs a sample into the appropriate compartment and monitors bin fill level.",
+    requirements: [
+      "Detect when an object/sample is placed in the prototype collection area.",
+      "Use sensor readings to distinguish at least TWO explicitly defined demonstration categories, such as wet and dry samples. Teams must explain the limitations of the chosen sensing method.",
+      "Process the sensor readings locally on the microcontroller.",
+      "Activate a servo-controlled flap or equivalent mechanism to direct the sample into the selected compartment.",
+      "Monitor the fill level of at least one compartment.",
+      "Generate an alert when a predefined fill-level threshold is reached.",
+      "Demonstrate the system using safe, clean sample materials; hazardous, sharp or contaminated waste must not be used.",
+    ],
+    toolsLabel: "Suggested components",
+    tools:
+      "ESP32 or Arduino Uno; moisture sensor; IR/proximity sensor; HC-SR04 ultrasonic sensor for bin-level monitoring; SG90 or equivalent servo motor; buzzer; LEDs; OLED/LCD display; two-compartment model bin; breadboard; jumper wires; and suitable low-voltage supply.",
+    minimumDemo:
+      "A working miniature prototype that detects a sample, classifies it into the two categories defined by the team, moves the flap to the selected compartment, monitors bin fill level and provides an alert.",
+    extension: "Display category-wise sample counts or a simple waste-collection priority status.",
+  },
+  {
+    id: "EDGE-SW-04",
+    kind: "Software",
+    title: "GreenCampus — Predictive Resource Consumption and Optimisation",
+    domain: "Edge intelligence, data analytics and sustainable resource optimisation",
+    sdgs: "SDG 6 – Clean Water and Sanitation; SDG 7 – Affordable and Clean Energy; SDG 11 – Sustainable Cities and Communities; SDG 12 – Responsible Consumption and Production",
+    scenario:
+      "Educational institutions consume electricity and water across classrooms, laboratories and common facilities. Consumption data may be available as periodic readings, but it is not always analysed to identify abnormal usage early or recommend corrective action. A useful solution should process resource data locally and provide actionable information even when internet connectivity is unavailable.",
+    challenge:
+      "Develop a local software application that analyses energy or water consumption data from at least THREE simulated campus zones, detects abnormal usage using an anomaly-detection or prediction approach, identifies the affected zone and recommends practical conservation actions. The system must demonstrate local processing and must not be merely a static dashboard.",
+    requirements: [
+      "Create or ingest time-stamped energy or water consumption readings for at least THREE simulated campus zones, such as classrooms, computer laboratories and seminar halls.",
+      "Include relevant context fields in the data, such as occupancy status, time of day, day type or operating hours.",
+      "Implement an anomaly-detection method or a predictive model. A transparent statistical or machine-learning method is acceptable; a dashboard with only manually entered threshold alerts is not sufficient.",
+      "Identify and explain at least TWO abnormal scenarios, such as high energy use in an unoccupied zone or unusual water consumption outside operating hours.",
+      "Display zone-wise readings, trends and detected anomalies in an interactive dashboard.",
+      "Generate a specific recommendation linked to the detected condition, rather than a generic conservation message.",
+      "Estimate potential energy or water savings using clearly stated assumptions. Clearly distinguish estimated savings from measured savings.",
+      "Store and process data locally and demonstrate core functionality without requiring continuous internet access.",
+    ],
+    toolsLabel: "Suggested software tools",
+    tools:
+      "Python 3; Pandas and NumPy for data handling; Scikit-learn or a transparent statistical anomaly-detection method; Streamlit or Flask for the local application; SQLite or CSV for local storage; Matplotlib or Plotly for visualisation. MQTT or a simulated sensor stream may be added but is optional.",
+    minimumDemo:
+      "A functioning local application that loads or generates time-stamped data for at least three zones, runs an anomaly-detection or prediction method, detects at least two test scenarios, displays the results on a dashboard and provides zone-specific conservation recommendations with an estimated savings calculation. The team must explain its data, method, test cases and assumptions.",
+    extension: "Forecast next-period consumption, rank zones by conservation priority, or provide a what-if comparison of expected consumption before and after a proposed action.",
   },
 ];
