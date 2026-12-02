@@ -1,7 +1,14 @@
-import { CalendarDays, GraduationCap, IndianRupee, MapPin, Phone, Timer, Trophy, Users } from "lucide-react";
+import { CalendarDays, CheckCircle2, ClipboardCheck, GraduationCap, IndianRupee, MapPin, Phone, ShieldAlert, Timer, Trophy, Users } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
-import { edgeIotKeyDetails, edgeIotRules, edgeIotWhyJoin } from "@/lib/data/edge-iot";
+import {
+  edgeIotExpectations,
+  edgeIotKeyDetails,
+  edgeIotOverview,
+  edgeIotRules,
+  edgeIotSafety,
+  edgeIotWhyJoin,
+} from "@/lib/data/edge-iot";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
 
@@ -89,6 +96,60 @@ export function EdgeIotRules() {
           </Card>
         ))}
       </div>
+    </section>
+  );
+}
+
+/** Track overview table and "How to participate". */
+export function EdgeIotOverview() {
+  return (
+    <section aria-labelledby="overview-title" className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+      <div className="space-y-5">
+        <SectionHeading eyebrow="Track overview" title={<span id="overview-title">About Track 1</span>} align="left" />
+        <p className="text-muted-foreground">{edgeIotOverview.intro}</p>
+        <dl className="divide-y overflow-hidden rounded-xl border bg-card/60 backdrop-blur">
+          {edgeIotOverview.features.map((f) => (
+            <div key={f.label} className="grid gap-1 px-4 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+              <dt className="text-sm text-muted-foreground">{f.label}</dt>
+              <dd className="text-sm font-medium">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <Card className="self-start">
+        <h3 className="font-semibold">How to participate</h3>
+        <ul className="space-y-3 text-sm text-muted-foreground">
+          {edgeIotOverview.howToParticipate.map((t) => (
+            <li key={t} className="flex gap-2">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-iot" aria-hidden />
+              {t}
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </section>
+  );
+}
+
+/** Common expectations and hardware preparation & safety requirements. */
+export function EdgeIotExpectations() {
+  const groups = [
+    { title: "Common expectations and technical constraints", Icon: ClipboardCheck, items: edgeIotExpectations },
+    { title: "Hardware preparation and safety requirements", Icon: ShieldAlert, items: edgeIotSafety },
+  ];
+  return (
+    <section aria-label="Expectations and safety" className="grid gap-4 md:grid-cols-2">
+      {groups.map(({ title, Icon, items }) => (
+        <Card key={title} className="gap-3">
+          <div className="flex items-center gap-2">
+            <Icon className="size-5 text-iot" aria-hidden />
+            <h3 className="font-semibold">{title}</h3>
+          </div>
+          <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground marker:text-iot">
+            {items.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </Card>
+      ))}
     </section>
   );
 }

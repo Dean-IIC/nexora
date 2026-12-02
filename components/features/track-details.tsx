@@ -24,35 +24,58 @@ export function FocusAreas({ track }: { track: Track }) {
 
 export function JudgingAndStack({ track }: { track: Track }) {
   const bar = track.accent === "iot" ? "bg-iot" : "bg-cyber";
+  const detailed = track.judging.some((j) => j.focus);
+  const max = Math.max(...track.judging.map((j) => j.weight));
   return (
-    <section className="grid gap-6 lg:grid-cols-3">
-      <Card className="lg:col-span-1">
-        <CardTitle>Judging criteria</CardTitle>
-        <ul className="space-y-4">
+    <section className={cn("grid gap-6", detailed ? "lg:grid-cols-2" : "lg:grid-cols-3")}>
+      <Card className={cn(detailed && "lg:col-span-2")}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <CardTitle>Judging criteria</CardTitle>
+          {detailed && <span className="font-mono text-xs text-muted-foreground">Common rubric · 100 marks</span>}
+        </div>
+        <ul className={cn(detailed ? "grid gap-x-8 gap-y-5 md:grid-cols-2" : "space-y-4")}>
           {track.judging.map((j) => (
             <li key={j.criterion}>
-              <div className="mb-1.5 flex justify-between gap-2 text-sm">
-                <span>{j.criterion}</span>
+              <div className="mb-1.5 flex justify-between gap-3 text-sm">
+                <span className={cn(detailed && "font-medium")}>{j.criterion}</span>
                 <span className="font-mono text-muted-foreground">{j.weight}%</span>
               </div>
               <div className="h-1.5 overflow-hidden rounded-full bg-muted" role="presentation">
-                <div className={cn("h-full rounded-full", bar)} style={{ width: `${j.weight * 3}%` }} />
+                <div className={cn("h-full rounded-full", bar)} style={{ width: `${(j.weight / max) * 100}%` }} />
               </div>
+              {j.focus && <p className="mt-2 text-xs text-muted-foreground">{j.focus}</p>}
             </li>
           ))}
         </ul>
       </Card>
       <Card>
         <CardTitle>Suggested stack</CardTitle>
-        <CardDescription>Use anything you like — these are well supported by mentors.</CardDescription>
-        <ul className="flex flex-wrap gap-2">
-          {track.stack.map((s) => (
-            <li key={s} className="rounded-md border bg-background/50 px-2.5 py-1 font-mono text-xs">{s}</li>
-          ))}
-        </ul>
+        <CardDescription>
+          {track.stackGroups ? "The suggested stack is not restrictive. Teams may use equivalent tools and components." : "Use anything you like — these are well supported by mentors."}
+        </CardDescription>
+        {track.stackGroups ? (
+          <dl className="space-y-3">
+            {track.stackGroups.map((g) => (
+              <div key={g.area}>
+                <dt className="mb-1.5 text-xs font-medium">{g.area}</dt>
+                <dd className="flex flex-wrap gap-1.5">
+                  {g.items.map((s) => (
+                    <span key={s} className="rounded-md border bg-background/50 px-2 py-0.5 font-mono text-[11px]">{s}</span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <ul className="flex flex-wrap gap-2">
+            {track.stack.map((s) => (
+              <li key={s} className="rounded-md border bg-background/50 px-2.5 py-1 font-mono text-xs">{s}</li>
+            ))}
+          </ul>
+        )}
       </Card>
       <Card>
-        <CardTitle>Submission checklist</CardTitle>
+        <CardTitle>{detailed ? "Mandatory submission checklist" : "Submission checklist"}</CardTitle>
         <ul className="space-y-3 text-sm">
           {track.deliverables.map((d) => (
             <li key={d} className="flex gap-2">
