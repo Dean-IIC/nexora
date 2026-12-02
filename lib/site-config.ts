@@ -38,7 +38,7 @@ export const siteConfig = {
     phone: "+91 8088184930",
   },
   socials: {
-    instagram: "https://instagram.com/",
+    instagram: "https://www.instagram.com/nexorahackathon2.0/",
     linkedin: "https://linkedin.com/",
     github: "https://github.com/",
   },

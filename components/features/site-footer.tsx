@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { Briefcase, Camera, GitBranch, Mail } from "lucide-react";
+import { Briefcase, GitBranch, Mail } from "lucide-react";
 
 import { mainNav, siteConfig } from "@/lib/site-config";
 import { logos } from "@/lib/data/logos";
 import { tracks } from "@/lib/data/tracks";
 import { BrandLogo } from "./brand-logo";
+import { InstagramIcon } from "./instagram-icon";
 import { Logo } from "./logo";
 
 export function SiteFooter() {
   const socials = [
-    { href: siteConfig.socials.instagram, label: "Instagram", Icon: Camera },
+    { href: siteConfig.socials.instagram, label: "Instagram", Icon: InstagramIcon },
     { href: siteConfig.socials.linkedin, label: "LinkedIn", Icon: Briefcase },
     { href: siteConfig.socials.github, label: "GitHub", Icon: GitBranch },
     { href: `mailto:${siteConfig.contact.email}`, label: "Email", Icon: Mail },
