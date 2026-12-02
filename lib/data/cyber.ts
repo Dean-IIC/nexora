@@ -8,5 +8,5 @@ export const cyberKeyDetails: KeyDetail[] = [
   { label: "Team size", value: "2–4 members" },
   { label: "Registration fee", value: siteConfig.fee },
   { label: "Last date to register", value: "9 December 2026" },
-  { label: "Contact", value: "Mateenullah", note: "8088184930", href: "tel:+918088184930" },
+  { label: "Contact", value: "Mr. Mateenullah", note: "8088184930", href: "tel:+918088184930" },
 ];

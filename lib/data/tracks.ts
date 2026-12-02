@@ -73,7 +73,7 @@ export const tracks: Track[] = [
     judging: [],
     deliverables: [],
     infoLine: "11–12 December 2026 · 24 hours · Offline at HKBK College of Engineering, Bengaluru",
-    contact: { name: "Mateenullah", phone: "8088184930" },
+    contact: { name: "Mr. Mateenullah", phone: "8088184930" },
   },
 ];
 
