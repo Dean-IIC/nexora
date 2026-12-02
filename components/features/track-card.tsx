@@ -27,8 +27,9 @@ export function TrackCard({ track }: { track: Track }) {
       <div aria-hidden className={cn("absolute -top-24 -right-24 -z-10 size-64 rounded-full blur-3xl", a.glow)} />
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-3">
-          <Badge variant={track.accent}>Track {track.number}</Badge>
+          <Badge variant={track.accent}>Track {track.number} · Lead: {track.leadPartner}</Badge>
           <h3 className="text-3xl font-semibold tracking-tight">{track.name}</h3>
+          {track.subtitle && <p className="text-sm font-medium text-balance">{track.subtitle}</p>}
           <p className={cn("font-medium", a.text)}>{track.tagline}</p>
         </div>
         <ArrowUpRight className="size-6 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-foreground" aria-hidden />
@@ -42,9 +43,7 @@ export function TrackCard({ track }: { track: Track }) {
           <li key={f.title} className="rounded-md border bg-background/50 px-2.5 py-1 text-xs">{f.title}</li>
         ))}
       </ul>
-      <p className="mt-6 font-mono text-xs text-muted-foreground">
-        Lead collaborator: <span className="text-foreground">{track.leadPartner}</span>
-      </p>
+      {track.infoLine && <p className="mt-6 font-mono text-xs text-muted-foreground">{track.infoLine}</p>}
     </Link>
   );
 }
