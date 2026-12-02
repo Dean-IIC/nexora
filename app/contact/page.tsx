@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, Send } from "lucide-react";
 
-import { ContactForm } from "@/components/features/contact-form";
 import { PageShell, SectionHeading } from "@/components/features/section-heading";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { siteConfig } from "@/lib/site-config";
 
@@ -34,8 +34,21 @@ export default function ContactPage() {
           ))}
         </ul>
       </div>
-      <Card className="p-6 sm:p-8">
-        <ContactForm />
+      <Card className="relative isolate items-center justify-center gap-5 overflow-hidden p-8 text-center sm:p-12">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-br from-iot/15 via-transparent to-cyber/20" />
+        <span className="grid size-16 place-items-center rounded-2xl border border-primary/30 bg-primary/10 text-primary">
+          <Mail className="size-8" aria-hidden />
+        </span>
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Write to us</h2>
+        <p className="max-w-md text-muted-foreground">
+          Email the organising team with your question, and include your name and institution so we can help faster.
+        </p>
+        <Button asChild variant="gradient" size="lg">
+          <a href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent("Nexora 2.0 enquiry")}`}>
+            <Send aria-hidden /> Email {siteConfig.contact.email}
+          </a>
+        </Button>
+        <p className="text-xs text-muted-foreground">Opens your email app. We usually reply within 48 hours.</p>
       </Card>
     </PageShell>
   );
