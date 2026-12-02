@@ -2,7 +2,7 @@ import { milestones } from "@/lib/data/schedule";
 
 export function Milestones() {
   return (
-    <ol className="relative grid gap-8 md:grid-cols-5 md:gap-4">
+    <ol className="relative grid gap-8 md:grid-cols-4 md:gap-4">
       <div aria-hidden className="absolute top-3 left-3 h-[calc(100%-1.5rem)] w-px bg-gradient-to-b from-iot to-cyber md:top-3 md:left-0 md:h-px md:w-full md:bg-gradient-to-r" />
       {milestones.map((m, i) => (
         <li key={m.title} className="relative pl-10 md:pt-10 md:pl-0">

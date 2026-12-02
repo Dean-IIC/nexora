@@ -5,8 +5,12 @@ export type Track = {
   number: string;
   name: string;
   short: string;
+  /** Optional line shown under the title on the track page. */
+  subtitle?: string;
   tagline: string;
   description: string;
+  /** Optional dates/venue line under the hero buttons. */
+  infoLine?: string;
   accent: "iot" | "cyber";
   leadPartner: string;
   focusAreas: { title: string; text: string }[];
@@ -21,29 +25,32 @@ export const tracks: Track[] = [
     number: "01",
     name: "Edge IoT",
     short: "IoT",
-    tagline: "Intelligence where the data is born.",
+    subtitle: "National Hackathon on Intelligent Circuits, Edge AI and Embedded Systems for Sustainable Development",
+    tagline: "Intelligence where the data is born — for a sustainable future.",
     description:
-      "Design connected systems that sense, decide and act at the edge — low latency, low power and resilient when the cloud is out of reach. Hardware, firmware, TinyML and system-level design all welcome.",
+      "Design intelligent circuits and embedded systems that sense, decide and act at the edge: low-latency, low-power and resilient when the cloud is out of reach. Build solutions for energy, agriculture, industry, smart campuses and disaster response. Hardware, firmware, TinyML and system-level design all welcome.",
+    infoLine: "11–12 December 2026 · 24 hours · Offline at HKBK College of Engineering, Bengaluru",
     accent: "iot",
     leadPartner: "IEEE CASS",
     focusAreas: [
       { title: "TinyML & on-device AI", text: "Run inference on microcontrollers and edge accelerators within tight memory and power budgets." },
-      { title: "Low-power sensing", text: "Energy-harvesting nodes, duty-cycling and sensor fusion for long-life deployments." },
+      { title: "Low-power intelligent sensing", text: "Energy-harvesting nodes, duty-cycling and sensor fusion for long-life, sustainable deployments." },
       { title: "Edge-to-cloud pipelines", text: "MQTT, CoAP and LoRaWAN pipelines with offline-first sync and graceful degradation." },
-      { title: "Circuits & systems", text: "Hardware/software co-design, signal conditioning and efficient embedded architectures." },
+      { title: "Intelligent circuits & systems", text: "Hardware/software co-design, signal conditioning and energy-efficient embedded architectures." },
     ],
     stack: ["ESP32 / STM32", "Raspberry Pi", "Arduino", "TensorFlow Lite Micro", "Edge Impulse", "MQTT", "LoRaWAN", "Zephyr / FreeRTOS", "Node-RED", "Grafana"],
     judging: [
       { criterion: "Innovation & originality", weight: 25 },
       { criterion: "Technical depth (edge compute, efficiency)", weight: 30 },
       { criterion: "Working prototype / demo", weight: 25 },
-      { criterion: "Real-world impact & scalability", weight: 10 },
+      { criterion: "Real-world impact, sustainability & scalability", weight: 10 },
       { criterion: "Presentation", weight: 10 },
     ],
     deliverables: [
       "Working hardware or simulated prototype with live demo",
       "Public repository with README and architecture diagram",
       "Power / latency measurements where applicable",
+      "One line on the sustainability goal your solution supports",
       "5-minute pitch deck",
     ],
   },

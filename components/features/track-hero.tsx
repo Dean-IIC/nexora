@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ export function TrackHero({ track }: { track: Track }) {
           </Link>
           <Badge variant={track.accent}>Track {track.number} · Lead: {track.leadPartner}</Badge>
           <h1 className="text-5xl font-semibold tracking-tight sm:text-6xl">{track.name}</h1>
+          {track.subtitle && <p className="max-w-xl text-lg font-medium text-balance">{track.subtitle}</p>}
           <p className={cn("text-xl font-medium", isIoT ? "text-iot" : "text-cyber")}>{track.tagline}</p>
           <p className="max-w-xl text-lg text-pretty text-muted-foreground">{track.description}</p>
           <div className="flex flex-wrap gap-3">
@@ -32,9 +33,15 @@ export function TrackHero({ track }: { track: Track }) {
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link href={`/rules#rules-${track.slug}`}>Read the track rules</Link>
+              <Link href={track.slug === "edge-iot" ? "#rules" : `/rules#rules-${track.slug}`}>Read the track rules</Link>
             </Button>
           </div>
+          {track.infoLine && (
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <CalendarDays className={cn("size-4 shrink-0", isIoT ? "text-iot" : "text-cyber")} aria-hidden />
+              {track.infoLine}
+            </p>
+          )}
         </div>
         <div className="mx-auto w-full max-w-md">
           <Graphic />

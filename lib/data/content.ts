@@ -1,5 +1,6 @@
 import type { LogoAsset } from "@/components/features/brand-logo";
 
+import { edgeIotRules } from "./edge-iot";
 import { logos } from "./logos";
 import type { TrackSlug } from "./tracks";
 
@@ -55,7 +56,7 @@ export const faqs: { q: string; a: string }[] = [
   { q: "What is the team size?", a: "2 to 4 members. Solo entries are not accepted, but you can find teammates in our community channel." },
   { q: "Is there a registration fee?", a: "Yes — the registration fee is ₹800 per team. Meals, snacks and a workspace are provided during the event." },
   { q: "Can we switch tracks after registering?", a: "Yes, until registration closes. After shortlisting, your track is locked." },
-  { q: "Do we need our own hardware for the Edge IoT track?", a: "Bring what you have. A shared hardware lab with dev boards, sensors and tools is available on a first-come basis. Simulated prototypes are also accepted." },
+  { q: "Do we need our own hardware for the Edge IoT track?", a: "Yes — bring your own laptops, development boards, sensors and chargers. The venue provides power and Wi-Fi. Simulated prototypes (Wokwi, Proteus, Edge Impulse) are accepted if hardware is not available, but working hardware scores higher." },
   { q: "Is offensive security allowed in the Cyber Security track?", a: "Only against targets you own or that are provided by the organisers. Any testing of third-party systems is grounds for disqualification." },
   { q: "Can we start building before the event?", a: "You may research and plan, but all code and hardware builds must be done during the 24 hours. Pre-existing libraries and open-source tools are fine." },
   { q: "Will accommodation be provided?", a: "The venue stays open overnight for hacking. Accommodation for outstation teams will be shared with shortlisted participants." },
@@ -110,33 +111,7 @@ export const trackRules: { track: TrackSlug; title: string; sections: { title: s
   {
     track: "edge-iot",
     title: "Edge IoT rules",
-    sections: [
-      {
-        title: "Hardware",
-        items: [
-          "Teams may bring their own boards, sensors and modules; list them in your submission.",
-          "Hardware borrowed from the lab must be signed out and returned in working condition before the valedictory.",
-          "Pre-built modules and breakout boards are allowed; the system design and firmware must be built during the event.",
-          "A simulated prototype is accepted if hardware is unavailable, but a physical demo scores higher.",
-        ],
-      },
-      {
-        title: "Safety",
-        items: [
-          "No mains-voltage (230 V) work without an organiser present.",
-          "Soldering only at the designated hardware lab stations.",
-          "LiPo and other batteries must be handled with care and never left charging unattended.",
-        ],
-      },
-      {
-        title: "Demo & judging",
-        items: [
-          "Your solution must run meaningful computation on an edge device, not only in the cloud.",
-          "Show live data from sensors or a recorded data stream during the review.",
-          "Share power, latency or accuracy measurements where they apply.",
-        ],
-      },
-    ],
+    sections: edgeIotRules,
   },
   {
     track: "cyber-security",

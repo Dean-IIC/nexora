@@ -39,8 +39,7 @@ export const schedule: ScheduleDay[] = [
 
 export const milestones = [
   { date: "Now open", title: "Registrations open", text: "Form your team of 2–4 and pick a track." },
-  { date: "5 Dec 2026", title: "Registration closes", text: "Last date to submit your team and idea abstract." },
-  { date: "8 Dec 2026", title: "Shortlist announced", text: "Selected teams receive confirmation by email." },
+  { date: "9 Dec 2026", title: "Registration closes", text: "Last date to register your team." },
   { date: "11 Dec 2026", title: "Hackathon begins", text: "Registration, a 2-hour pre-hackathon talk on cyber security, then the inauguration." },
   { date: "12 Dec 2026", title: "Finale & awards", text: "Phase-2 review, then the valedictory and prize distribution." },
 ];
