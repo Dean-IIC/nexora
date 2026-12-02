@@ -129,7 +129,7 @@ export const volunteers: Person[] = [
   { name: "Sharat O", role: "Student Coordinator", photo: "/team/sharat-o.webp" },
   { name: "Maera Shams", role: "Student Coordinator", photo: "/team/maera-shams.webp" },
   { name: "MD Maaz", role: "Student Coordinator", photo: "/team/md-maaz.webp" },
-  { name: "MD Luqman", role: "Student Coordinator" },
+  { name: "MD Luqman", role: "Student Coordinator", photo: "/team/md-luqman.webp" },
   { name: "Zaiba", role: "Student Coordinator", photo: "/team/zaiba.webp" },
   { name: "Anusha", role: "Student Coordinator", photo: "/team/anusha.webp" },
   { name: "Mohammed Bilal", role: "Student Coordinator", photo: "/team/mohammed-bilal.webp" },
