@@ -41,27 +41,9 @@ export const tracks: Track[] = [
       { title: "Edge-to-cloud pipelines", text: "MQTT, CoAP and LoRaWAN pipelines with offline-first sync and graceful degradation." },
       { title: "Intelligent circuits & systems", text: "Hardware/software co-design, signal conditioning and energy-efficient embedded architectures." },
     ],
-    stack: ["ESP32", "Arduino", "STM32", "Raspberry Pi", "Edge Impulse", "TensorFlow Lite Micro", "Python", "MQTT"],
-    stackGroups: [
-      { area: "Microcontrollers and boards", items: ["ESP32", "Arduino Uno/Nano", "STM32", "Raspberry Pi"] },
-      {
-        area: "Sensors and actuators",
-        items: ["INA219", "ACS712", "Capacitive soil/moisture sensors", "DHT11/DHT22", "HC-SR04", "IR/proximity sensors", "Water-flow sensors", "Relays", "MOSFET drivers", "Servo motors", "Mini DC pumps"],
-      },
-      { area: "Embedded programming", items: ["Arduino IDE", "PlatformIO", "C/C++"] },
-      { area: "Edge AI / TinyML", items: ["Edge Impulse", "TensorFlow Lite Micro", "Lightweight rule-based or statistical methods"] },
-      { area: "Software and analytics", items: ["Python", "Pandas", "NumPy", "Scikit-learn", "Streamlit", "Flask", "SQLite", "CSV"] },
-      { area: "Connectivity and visualisation", items: ["MQTT", "BLE", "Wi-Fi", "Node-RED", "Grafana", "Matplotlib", "Plotly"] },
-    ],
-    judging: [
-      { criterion: "Problem understanding and sustainability relevance", weight: 15, focus: "Clarity of the problem, relevance to the selected sustainability need and appropriateness of the proposed solution." },
-      { criterion: "Innovation and originality", weight: 15, focus: "Originality of the approach, meaningful design choices and improvement over a basic implementation." },
-      { criterion: "Technical design and edge intelligence", weight: 20, focus: "Soundness of architecture, sensing/data handling, local processing or decision logic, and appropriate technology choices." },
-      { criterion: "Prototype functionality and validation", weight: 25, focus: "Working end-to-end demonstration, completion of mandatory requirements, test cases, reliability and supporting evidence." },
-      { criterion: "Efficiency, resilience and responsible design", weight: 10, focus: "Power/resource awareness, local/offline operation, safety, privacy where relevant and efficient use of components or computing resources." },
-      { criterion: "Practicality, scalability and potential impact", weight: 5, focus: "Feasibility in a real setting, adaptability and potential for measurable sustainability impact." },
-      { criterion: "Presentation and team communication", weight: 10, focus: "Clear explanation, architecture, demonstration, validation, response to jury questions and team participation." },
-    ],
+    // Judging rubric and suggested stack are not published for this track (organisers' request).
+    stack: [],
+    judging: [],
     deliverables: [
       "Working prototype and live demonstration appropriate to the selected challenge.",
       "Source code and a README containing setup instructions, dependencies and operating steps.",
