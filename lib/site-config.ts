@@ -28,6 +28,8 @@ export const siteConfig = {
   mode: "Offline · 24-hour sprint",
   teamSize: { min: 2, max: 4 },
   fee: "₹800 per team",
+  /** Shown on both track pages and in the FAQ. */
+  problemStatementNote: "Problem statements will be revealed on the day of the hackathon.",
   /** Official registration form (Google Forms). */
   registrationFormUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSfOz1YvlA0QRnlmRveTRpe4ztPI2TW0JA0G8Cw8CX6QN7qFaw/viewform",

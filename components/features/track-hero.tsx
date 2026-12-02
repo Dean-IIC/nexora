@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, Lightbulb } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Track } from "@/lib/data/tracks";
+import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { CyberGraphic } from "./graphics/cyber-graphic";
 import { IoTGraphic } from "./graphics/iot-graphic";
@@ -42,6 +43,10 @@ export function TrackHero({ track }: { track: Track }) {
               {track.infoLine}
             </p>
           )}
+          <p className={cn("flex w-fit items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium", isIoT ? "border-iot/30 bg-iot-soft" : "border-cyber/30 bg-cyber-soft")}>
+            <Lightbulb className={cn("size-4 shrink-0", isIoT ? "text-iot" : "text-cyber")} aria-hidden />
+            {siteConfig.problemStatementNote}
+          </p>
         </div>
         <div className="mx-auto w-full max-w-md">
           <Graphic />

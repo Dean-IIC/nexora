@@ -44,6 +44,7 @@ export const edgeIotOverview = {
     { label: "Venue", value: "HKBK College of Engineering, Bengaluru" },
   ],
   howToParticipate: [
+    "Problem statements will be revealed on the day of the hackathon.",
     "Teams must build their project-specific implementation during the 24-hour hackathon. Prior planning and familiarisation with tools and components are permitted, but pre-built project solutions are not.",
     "The minimum requirements of the selected challenge are mandatory. Additional scope is optional and should be attempted only after the minimum prototype works.",
     "All teams will be evaluated using the same judging rubric and weightage.",
