@@ -144,6 +144,8 @@ export const volunteers: Person[] = [
   { name: "Munavvara", role: "Student Coordinator", photo: "/team/munavvara.webp" },
   { name: "Poorvika", role: "Student Coordinator" },
   { name: "Munazza", role: "Student Coordinator" },
+  { name: "Chaithra", role: "Student Coordinator", photo: "/team/chaithra.webp" },
+  { name: "Pooja", role: "Student Coordinator", photo: "/team/pooja.webp" },
 ];
 
 export type Ceremony = {
