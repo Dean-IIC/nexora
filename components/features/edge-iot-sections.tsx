@@ -8,6 +8,7 @@ import {
   edgeIotRules,
   edgeIotSafety,
   edgeIotWhyJoin,
+  type KeyDetail,
 } from "@/lib/data/edge-iot";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
@@ -41,12 +42,12 @@ export function EdgeIotWhyJoin() {
 }
 
 /** Key details strip — dates, venue, team size, fee, deadline, contact. */
-export function EdgeIotKeyDetails() {
+export function EdgeIotKeyDetails({ details = edgeIotKeyDetails }: { details?: KeyDetail[] }) {
   return (
     <section aria-labelledby="key-details-title" className="space-y-6">
       <h2 id="key-details-title" className="sr-only">Key details</h2>
       <dl className="grid gap-3 rounded-2xl border bg-card/60 p-4 backdrop-blur sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
-        {edgeIotKeyDetails.map((d, i) => {
+        {details.map((d, i) => {
           const Icon = detailIcons[i] ?? CalendarDays;
           return (
             <div key={d.label} className="flex items-start gap-3 rounded-xl border bg-background/50 p-4">

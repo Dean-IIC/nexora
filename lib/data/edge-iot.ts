@@ -24,7 +24,9 @@ export const edgeIotWhyJoin = {
   ],
 };
 
-export const edgeIotKeyDetails = [
+export type KeyDetail = { label: string; value: string; note?: string; href?: string };
+
+export const edgeIotKeyDetails: KeyDetail[] = [
   { label: "Dates", value: "11–12 December 2026", note: "24 hours, starts after the inauguration on 11 December" },
   { label: "Venue", value: "HKBK College of Engineering, Bengaluru", note: "Offline" },
   { label: "Team size", value: "2–4 members" },

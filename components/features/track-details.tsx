@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
 
 export function FocusAreas({ track }: { track: Track }) {
+  if (track.focusAreas.length === 0) return null;
   return (
     <section aria-labelledby="focus" className="space-y-8">
       <SectionHeading eyebrow="Focus areas" title={<span id="focus">What you can build</span>} align="left" />
@@ -30,6 +31,8 @@ export function JudgingAndStack({ track }: { track: Track }) {
   const showJudging = track.judging.length > 0;
   const showStack = track.stack.length > 0 || (track.stackGroups?.length ?? 0) > 0;
   const onlyChecklist = !showJudging && !showStack;
+  if (!showJudging && !showStack && track.deliverables.length === 0) return null;
+  const showChecklist = track.deliverables.length > 0;
 
   return (
     <section className={cn("grid gap-6", !onlyChecklist && (detailed ? "lg:grid-cols-2" : "lg:grid-cols-3"))}>
@@ -85,6 +88,7 @@ export function JudgingAndStack({ track }: { track: Track }) {
           )}
         </Card>
       )}
+      {showChecklist && (
       <Card>
         <CardTitle>{detailed || onlyChecklist ? "Mandatory submission checklist" : "Submission checklist"}</CardTitle>
         <ul className={cn("text-sm", onlyChecklist ? "grid gap-3 md:grid-cols-2 md:gap-x-8" : "space-y-3")}>
@@ -96,6 +100,7 @@ export function JudgingAndStack({ track }: { track: Track }) {
           ))}
         </ul>
       </Card>
+      )}
     </section>
   );
 }

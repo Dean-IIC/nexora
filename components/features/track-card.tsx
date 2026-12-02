@@ -38,11 +38,13 @@ export function TrackCard({ track }: { track: Track }) {
         <Graphic />
       </div>
       <p className="text-sm text-muted-foreground">{track.description}</p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        {track.focusAreas.map((f) => (
-          <li key={f.title} className="rounded-md border bg-background/50 px-2.5 py-1 text-xs">{f.title}</li>
-        ))}
-      </ul>
+      {track.focusAreas.length > 0 && (
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {track.focusAreas.map((f) => (
+            <li key={f.title} className="rounded-md border bg-background/50 px-2.5 py-1 text-xs">{f.title}</li>
+          ))}
+        </ul>
+      )}
       {track.infoLine && <p className="mt-6 font-mono text-xs text-muted-foreground">{track.infoLine}</p>}
     </Link>
   );

@@ -2,6 +2,8 @@ import { AboutCollege } from "@/components/features/about-college";
 import { Ceremonies } from "@/components/features/ceremonies";
 import { CtaBand } from "@/components/features/cta-band";
 import { Hero } from "@/components/features/hero";
+import { Highlights } from "@/components/features/highlights";
+import { isEventOver } from "@/lib/event-phase";
 import { DepartmentSection } from "@/components/features/department-section";
 import { Milestones } from "@/components/features/milestones";
 import { PartnerStrip } from "@/components/features/partner-strip";
@@ -19,6 +21,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      {isEventOver() && <Highlights />}
       <StatsStrip />
       <AboutCollege />
       <OurLeaders id="team" />

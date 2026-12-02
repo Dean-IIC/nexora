@@ -4,6 +4,7 @@ import { CalendarClock, ExternalLink, Users, Wallet } from "lucide-react";
 import { PageShell, SectionHeading } from "@/components/features/section-heading";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { isEventOver } from "@/lib/event-phase";
 import { siteConfig } from "@/lib/site-config";
 
 // Re-render hourly so the page closes itself after the deadline.
@@ -12,7 +13,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = { title: "Register", description: "Register your team for Nexora 2.0." };
 
 export default function RegisterPage() {
-  const closed = Date.now() > new Date(siteConfig.registrationDeadline).getTime();
+  const closed = isEventOver() || Date.now() > new Date(siteConfig.registrationDeadline).getTime();
   const formUrl = siteConfig.registrationFormUrl;
 
   const facts = [

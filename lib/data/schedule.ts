@@ -20,6 +20,7 @@ export const schedule: ScheduleDay[] = [
       { time: "10:00 AM – 12:00 PM", title: "Pre-Hackathon Talk (Cyber Security)", detail: "By chief guest Mr. Altaf Balsing, Founder and CEO, DEFSEC Pvt. Ltd.", track: "all", kind: "talk" },
       { time: "12:00 – 1:00 PM", title: "Lunch Break", track: "all", kind: "break" },
       { time: "1:00 – 1:30 PM", title: "Inauguration", track: "all", kind: "ceremony" },
+      { time: "1:30 PM", title: "Hacking begins", detail: "The 24-hour clock starts.", track: "all", kind: "hack" },
       { time: "5:00 – 5:30 PM", title: "Phase-1 Review & Tea Break", track: "all", kind: "judging" },
       { time: "7:30 – 8:30 PM", title: "Dinner", track: "all", kind: "break" },
       { time: "10:00 – 11:00 PM", title: "Bonfire / DJ", detail: "With midnight tea.", track: "all", kind: "break" },
@@ -32,6 +33,7 @@ export const schedule: ScheduleDay[] = [
     items: [
       { time: "7:30 – 8:30 AM", title: "Breakfast", track: "all", kind: "break" },
       { time: "11:00 AM – 12:00 PM", title: "Phase-2 Review", track: "all", kind: "judging" },
+      { time: "12:00 PM", title: "Submissions close", detail: "Final submissions and demos wrap up.", track: "all", kind: "hack" },
       { time: "12:30 – 1:00 PM", title: "Valedictory", detail: "Winner announcements and prize distribution.", track: "all", kind: "ceremony" },
     ],
   },

@@ -11,6 +11,8 @@ export type Track = {
   description: string;
   /** Optional dates/venue line under the hero buttons. */
   infoLine?: string;
+  /** Track contact person shown in the hero. */
+  contact?: { name: string; phone: string };
   accent: "iot" | "cyber";
   leadPartner: string;
   focusAreas: { title: string; text: string }[];
@@ -33,6 +35,7 @@ export const tracks: Track[] = [
     description:
       "Design intelligent circuits and embedded systems that sense, decide and act at the edge: low-latency, low-power and resilient when the cloud is out of reach. Build solutions for energy, agriculture, industry, smart campuses and disaster response. Hardware, firmware, TinyML and system-level design all welcome.",
     infoLine: "11–12 December 2026 · 24 hours · Offline at HKBK College of Engineering, Bengaluru",
+    contact: { name: "Mr. Mohammed Afnan", phone: "8431258970" },
     accent: "iot",
     leadPartner: "IEEE CASS",
     focusAreas: [
@@ -64,26 +67,13 @@ export const tracks: Track[] = [
       "Build tools that detect, prevent and respond to threats — from hardened firmware to AI-driven SOC workflows. Offensive research is welcome when it leads to a defensive outcome.",
     accent: "cyber",
     leadPartner: "DEFSEC",
-    focusAreas: [
-      { title: "Threat detection & response", text: "Anomaly detection, SIEM rules and automated triage for modern networks." },
-      { title: "IoT & firmware security", text: "Secure boot, OTA integrity, device attestation and firmware analysis." },
-      { title: "Applied cryptography", text: "Post-quantum readiness, lightweight crypto and privacy-preserving computation." },
-      { title: "Digital forensics", text: "Evidence collection, malware analysis and incident reconstruction." },
-    ],
-    stack: ["Wireshark", "Zeek / Suricata", "Wazuh", "Ghidra", "Python / Rust", "Kali Linux", "OpenSSL / liboqs", "Docker", "Elastic Stack", "YARA"],
-    judging: [
-      { criterion: "Innovation & originality", weight: 25 },
-      { criterion: "Security rigour & threat model", weight: 30 },
-      { criterion: "Working prototype / demo", weight: 25 },
-      { criterion: "Real-world impact & usability", weight: 10 },
-      { criterion: "Presentation", weight: 10 },
-    ],
-    deliverables: [
-      "Working prototype with live attack/defence demo",
-      "Public repository with README and threat model",
-      "Responsible-disclosure note for any real findings",
-      "5-minute pitch deck",
-    ],
+    // Judging, stack, focus areas and checklist will be added from the organisers' Cyber Security document.
+    focusAreas: [],
+    stack: [],
+    judging: [],
+    deliverables: [],
+    infoLine: "11–12 December 2026 · 24 hours · Offline at HKBK College of Engineering, Bengaluru",
+    contact: { name: "Mateenullah", phone: "8088184930" },
   },
 ];
 

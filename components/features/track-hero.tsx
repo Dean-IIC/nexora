@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CalendarDays, Lightbulb } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, Lightbulb, Phone } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Track } from "@/lib/data/tracks";
+import { registerAction } from "@/lib/event-phase";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { CyberGraphic } from "./graphics/cyber-graphic";
@@ -12,6 +13,7 @@ import { IoTGraphic } from "./graphics/iot-graphic";
 export function TrackHero({ track }: { track: Track }) {
   const isIoT = track.accent === "iot";
   const Graphic = isIoT ? IoTGraphic : CyberGraphic;
+  const cta = registerAction(`Register for ${track.short}`, `/register?track=${track.slug}`);
 
   return (
     <section className="relative isolate overflow-hidden border-b border-border/60">
@@ -29,18 +31,27 @@ export function TrackHero({ track }: { track: Track }) {
           <p className="max-w-xl text-lg text-pretty text-muted-foreground">{track.description}</p>
           <div className="flex flex-wrap gap-3">
             <Button asChild variant="gradient" size="lg">
-              <Link href={`/register?track=${track.slug}`}>
-                Register for {track.short} <ArrowRight />
+              <Link href={cta.href}>
+                {cta.label} <ArrowRight />
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link href={track.slug === "edge-iot" ? "#rules" : `/rules#rules-${track.slug}`}>Read the track rules</Link>
+              <a href="#rules">Read the track rules</a>
             </Button>
           </div>
           {track.infoLine && (
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <CalendarDays className={cn("size-4 shrink-0", isIoT ? "text-iot" : "text-cyber")} aria-hidden />
               {track.infoLine}
+            </p>
+          )}
+          {track.contact && (
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Phone className={cn("size-4 shrink-0", isIoT ? "text-iot" : "text-cyber")} aria-hidden />
+              Track contact:{" "}
+              <a href={`tel:+91${track.contact.phone}`} className="font-medium text-foreground hover:underline">
+                {track.contact.name} · {track.contact.phone}
+              </a>
             </p>
           )}
           <p className={cn("flex w-fit items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium", isIoT ? "border-iot/30 bg-iot-soft" : "border-cyber/30 bg-cyber-soft")}>

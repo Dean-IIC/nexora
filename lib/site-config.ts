@@ -39,9 +39,9 @@ export const siteConfig = {
   },
   socials: {
     instagram: "https://www.instagram.com/nexorahackathon2.0/",
-    linkedin: "https://linkedin.com/",
-    github: "https://github.com/",
   },
+  /** From this moment the site switches to "event over" mode (POST_EVENT_FROM can override it for testing). */
+  postEventFrom: process.env.POST_EVENT_FROM ?? "2026-12-13T00:00:00+05:30",
 } as const;
 
 export type NavItem = { href: string; label: string };

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { NavLinks } from "./nav-links";
 
-export function MobileNav() {
+export function MobileNav({ cta }: { cta: { label: string; href: string } }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -25,8 +25,8 @@ export function MobileNav() {
           <NavLinks className="flex flex-col gap-1 [&_a]:text-base" onNavigate={() => setOpen(false)} />
         </nav>
         <Button asChild variant="gradient" className="mt-auto">
-          <Link href="/register" onClick={() => setOpen(false)}>
-            Register your team
+          <Link href={cta.href} onClick={() => setOpen(false)}>
+            {cta.label}
           </Link>
         </Button>
       </SheetContent>

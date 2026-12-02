@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, MapPin, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { logos } from "@/lib/data/logos";
+import { isEventOver, registerAction } from "@/lib/event-phase";
 import { siteConfig } from "@/lib/site-config";
 import { BrandLogo } from "./brand-logo";
 import { Countdown } from "./countdown";
@@ -11,6 +12,8 @@ import { GridBackground } from "./graphics/grid-background";
 import { HeroGraphic } from "./graphics/hero-graphic";
 
 export function Hero() {
+  const over = isEventOver();
+  const cta = registerAction("Register your team");
   const facts = [
     { Icon: CalendarDays, text: siteConfig.dateLabel },
     { Icon: MapPin, text: siteConfig.venue },
@@ -24,7 +27,7 @@ export function Hero() {
         <div className="flex flex-col gap-6">
           <Badge className="font-mono">
             <span className="size-1.5 rounded-full bg-primary animate-pulse" aria-hidden />
-            Registrations open · 24-hour hackathon
+            {over ? "Event concluded · Thank you for joining" : "Registrations open · 24-hour hackathon"}
           </Badge>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
             <BrandLogo logo={logos.hkbk} alt={siteConfig.host} className="h-9" />
@@ -56,8 +59,8 @@ export function Hero() {
           </ul>
           <div className="flex flex-wrap gap-3">
             <Button asChild variant="gradient" size="lg">
-              <Link href="/register">
-                Register your team <ArrowRight />
+              <Link href={cta.href}>
+                {cta.label} <ArrowRight />
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg">
@@ -65,8 +68,14 @@ export function Hero() {
             </Button>
           </div>
           <div className="pt-2">
-            <p className="mb-2 font-mono text-xs tracking-widest text-muted-foreground uppercase">Nexora 2.0 starts in</p>
-            <Countdown target={siteConfig.startsAt} />
+            {over ? (
+              <p className="font-mono text-sm font-semibold text-primary">Nexora 2.0 concluded — thank you for building with us.</p>
+            ) : (
+              <>
+                <p className="mb-2 font-mono text-xs tracking-widest text-muted-foreground uppercase">Nexora 2.0 starts in</p>
+                <Countdown target={siteConfig.startsAt} />
+              </>
+            )}
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-lg animate-float">

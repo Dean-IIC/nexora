@@ -1,12 +1,14 @@
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { registerAction } from "@/lib/event-phase";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 import { NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
+  const cta = registerAction("Register");
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <a
@@ -23,9 +25,9 @@ export function SiteHeader() {
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <Button asChild variant="gradient" size="sm" className="hidden sm:inline-flex">
-            <Link href="/register">Register</Link>
+            <Link href={cta.href}>{cta.label}</Link>
           </Button>
-          <MobileNav />
+          <MobileNav cta={registerAction("Register your team")} />
         </div>
       </div>
     </header>

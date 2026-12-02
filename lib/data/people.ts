@@ -58,7 +58,7 @@ export const leaders: Person[] = [
   { name: "C. M. Faiz", role: "Director", org: "HKBK College of Engineering", photo: "/team/director-cm-faiz.webp" },
   { name: "Dr. Riaz Ahmed", role: "Principal", org: "HKBK College of Engineering", photo: "/team/principal-riaz-ahmed.webp" },
   { name: "Dr. Tabassum", role: "HOD, AIML & Dean, IIC", org: "HKBK College of Engineering", photo: "/team/hod-aiml-tabassum.webp" },
-  { name: "Dr. Manjunath", role: "HOD, ECE", org: "HKBK College of Engineering", photo: "/team/hod-ece-manjunath.webp" },
+  { name: "Dr. Manjunath R Kounte", role: "HOD, ECE", org: "HKBK College of Engineering", photo: "/team/hod-ece-manjunath.webp" },
 ];
 
 export const facultyOrganisers: Person[] = [

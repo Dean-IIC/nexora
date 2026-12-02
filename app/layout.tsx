@@ -11,6 +11,9 @@ import "./globals.css";
 const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
 const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 
+// Re-render hourly so date-based content (event-over mode, registration closing) updates by itself.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: { default: `${siteConfig.name} — ${siteConfig.theme} Hackathon`, template: `%s · ${siteConfig.name}` },
