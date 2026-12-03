@@ -11,8 +11,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
+  // Dark by default for everyone (device setting ignored). The new storage key resets earlier saved light choices.
   return (
-    <NextThemesProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+    <NextThemesProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="nexora-theme" disableTransitionOnChange>
       {children}
     </NextThemesProvider>
   );
