@@ -55,7 +55,7 @@ export const departments: Department[] = [
 /** Leadership grid — designed for up to 10 people (5 per row on desktop). */
 export const leaders: Person[] = [
   { name: "Shri. C. M. Ibrahim", role: "Chairman", org: "HKBK Group of Institutions", photo: "/team/chairman-cm-ibrahim.webp" },
-  { name: "Shri. C. M. Faiz Mohammed", role: "Director", org: "HKBK College of Engineering", photo: "/team/director-cm-faiz.webp" },
+  { name: "Shri. C. M. Faiz Mohammed", role: "Director", org: "HKBK Group of Institutions", photo: "/team/director-cm-faiz.webp" },
   { name: "Dr. Mohammed Riyaz Ahmed", role: "Principal", org: "HKBK College of Engineering", photo: "/team/principal-riaz-ahmed.webp" },
   { name: "Dr. Tabassum Ara", role: "HOD, AIML & Dean, IIC", org: "HKBK College of Engineering", photo: "/team/hod-aiml-tabassum.webp" },
   { name: "Dr. Manjunath R Kounte", role: "HOD, ECE", org: "HKBK College of Engineering", photo: "/team/hod-ece-manjunath.webp" },
