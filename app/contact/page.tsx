@@ -11,7 +11,6 @@ export const metadata: Metadata = { title: "Contact", description: "Get in touch
 export default function ContactPage() {
   const channels = [
     { Icon: Mail, label: "Email", value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
-    { Icon: Phone, label: "Phone", value: siteConfig.contact.phone, href: `tel:${siteConfig.contact.phone.replace(/\s/g, "")}` },
     { Icon: Phone, label: "Edge IoT track — Mr. Mohammed Afnan", value: "+91 8431258970", href: "tel:+918431258970" },
     { Icon: Phone, label: "Cyber Security track — Mr. Mateenullah", value: "+91 8088184930", href: "tel:+918088184930" },
     { Icon: MapPin, label: "Venue", value: siteConfig.venue },
