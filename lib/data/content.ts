@@ -137,14 +137,12 @@ export const trackRules: { track: TrackSlug; title: string; sections: { title: s
       {
         title: "Device Restrictions",
         items: [
-          "Mobile phones must remain switched off or stored as instructed by the organizers throughout official competition hours.",
           "Participants may use their laptops and approved cybersecurity tools. Unauthorized USB devices, hotspots and communication equipment are prohibited.",
         ],
       },
       {
-        title: "AI and External Assistance",
+        title: "External Assistance",
         items: [
-          "Using AI tools such as ChatGPT, Gemini, Claude or similar services to obtain challenge solutions, flags, hints or scripts is prohibited.",
           "Participants must not seek live solutions or assistance from people or online communities outside their registered teams, including through VPNs or alternative networks.",
         ],
       },
