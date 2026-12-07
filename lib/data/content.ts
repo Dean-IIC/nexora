@@ -135,12 +135,6 @@ export const trackRules: { track: TrackSlug; title: string; sections: { title: s
         ],
       },
       {
-        title: "Device Restrictions",
-        items: [
-          "Participants may use their laptops and approved cybersecurity tools. Unauthorized USB devices are prohibited.",
-        ],
-      },
-      {
         title: "Network and System Security",
         items: [
           "DoS, DDoS, network flooding, malware deployment and attacks intended to disrupt services are strictly prohibited.",
