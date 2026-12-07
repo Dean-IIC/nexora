@@ -137,13 +137,7 @@ export const trackRules: { track: TrackSlug; title: string; sections: { title: s
       {
         title: "Device Restrictions",
         items: [
-          "Participants may use their laptops and approved cybersecurity tools. Unauthorized USB devices, hotspots and communication equipment are prohibited.",
-        ],
-      },
-      {
-        title: "External Assistance",
-        items: [
-          "Participants must not seek live solutions or assistance from people or online communities outside their registered teams, including through VPNs or alternative networks.",
+          "Participants may use their laptops and approved cybersecurity tools. Unauthorized USB devices are prohibited.",
         ],
       },
       {
