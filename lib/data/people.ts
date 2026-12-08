@@ -185,7 +185,11 @@ export const ceremonies: Ceremony[] = [
     date: "Sat, 12 December 2026",
     time: "12:30 – 1:00 PM IST",
     description: "Closing ceremony, winner announcements and prize distribution.",
-    chiefGuest: { role: "Chief Guest — to be announced" }, // TODO: add valedictory chief guest
+    chiefGuest: {
+      name: "Ms. Prabhavathi P",
+      role: "CEO and Co Founder, Skillsoc Technologies LLP",
+      photo: "/team/prabhavathi-p.webp",
+    },
     accent: "primary",
   },
 ];
