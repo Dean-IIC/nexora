@@ -65,6 +65,7 @@ export const faqs: { q: string; a: string }[] = [
   { q: "What is the team size?", a: "2 to 4 members. Solo entries are not accepted, but you can find teammates in our community channel." },
   { q: "When will the problem statements be released?", a: "Edge IoT problem statements are published on the Edge IoT track page. Cyber Security problem statements will be revealed on the day of the hackathon, at the venue." },
   { q: "Is there a registration fee?", a: "Yes — the registration fee is ₹800 per team. Meals, snacks and a workspace are provided during the event." },
+  { q: "Is there a cancellation or refund policy?", a: "No — there is no cancellation and the registration fee is not refunded. If your team cannot attend, you can ask another team to participate in your place; they should fill in the registration form using the same UTR (payment transaction reference)." },
   { q: "Can we switch tracks after registering?", a: "Yes, until registration closes. After shortlisting, your track is locked." },
   { q: "Do we need our own hardware for the Edge IoT track?", a: "Yes — bring your own laptops, development boards, sensors and chargers. The venue provides power and Wi-Fi. Simulated prototypes (Wokwi, Proteus, Edge Impulse) are accepted if hardware is not available, but working hardware scores higher." },
   { q: "Is offensive security allowed in the Cyber Security track?", a: "Only against targets you own or that are provided by the organisers. Any testing of third-party systems is grounds for disqualification." },
