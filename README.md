@@ -16,7 +16,7 @@ Built with Next.js 15 (App Router), React 19, Tailwind CSS v4, and shadcn/ui-sty
 | `/tracks/cyber-security` | Track 02: same structure, cyber-themed |
 | `/schedule` | Day 1 / Day 2 tabs with per-track filter |
 | `/prizes` | Grand podium, per-track and special prizes |
-| `/partners` | IEEE CASS, C-DAC, DEFSEC + sponsorship CTA |
+| `/partners` | IEEE CASS, C-DAC, DEFSEC, QuantumX School + sponsorship CTA |
 | `/rules` | Eligibility, building, security conduct, judging, code of conduct |
 | `/faq` | Accordion FAQ |
 | `/register` | Registration via the official Google Form (embedded + open-in-new-tab button) |
