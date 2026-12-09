@@ -9,7 +9,7 @@ import { partners } from "@/lib/data/content";
 import { getTrack } from "@/lib/data/tracks";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "Partners", description: "Nexora 2.0 is organised by HKBK College of Engineering in association with IEEE Bangalore Chapter, with IEEE CASS, C-DAC and DEFSEC." };
+export const metadata: Metadata = { title: "Partners", description: "Nexora 2.0 is organised by HKBK College of Engineering in association with IEEE Bangalore Chapter, with IEEE CASS, C-DAC, DEFSEC and QuantumX School." };
 
 export default function PartnersPage() {
   return (
@@ -41,6 +41,11 @@ export default function PartnersPage() {
               <p className="text-sm font-medium text-primary">{p.role}</p>
             </div>
             <CardDescription>{p.description}</CardDescription>
+            {p.url && (
+              <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary hover:underline">
+                Visit {p.name} →
+              </a>
+            )}
           </Card>
         ))}
       </div>

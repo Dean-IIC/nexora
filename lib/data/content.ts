@@ -4,7 +4,7 @@ import { edgeIotRules } from "./edge-iot";
 import { logos } from "./logos";
 import type { TrackSlug } from "./tracks";
 
-export type Partner = { name: string; role: string; description: string; tracks: TrackSlug[]; logo?: LogoAsset };
+export type Partner = { name: string; role: string; description: string; tracks: TrackSlug[]; logo?: LogoAsset; url?: string };
 
 export const partners: Partner[] = [
   {
@@ -38,6 +38,15 @@ export const partners: Partner[] = [
       "DEFSEC brings defensive-security practitioners who run the Cyber Security track's CTF, mentor teams and judge the security track.",
     tracks: ["cyber-security"],
     logo: logos.defsec,
+  },
+  {
+    name: "QuantumX School",
+    role: "Technical Partner",
+    description:
+      "QuantumX School teaches quantum computing hands-on, with a research-first approach built around real tools such as Qiskit, Cirq and QuTiP. An official host of IBM Quantum's Qiskit Fall Fest, it supports Nexora 2.0 as our technical partner.",
+    tracks: ["edge-iot", "cyber-security"],
+    logo: logos.quantumx,
+    url: "https://quantumx.school/",
   },
 ];
 
