@@ -10,6 +10,7 @@ import { PartnerStrip } from "@/components/features/partner-strip";
 import { SectionHeading } from "@/components/features/section-heading";
 import { StatsStrip } from "@/components/features/stats-strip";
 import { Organisers, OurLeaders } from "@/components/features/team-sections";
+import { TermsNote } from "@/components/features/terms-note";
 import { TrackCard } from "@/components/features/track-card";
 import { departments } from "@/lib/data/people";
 import { tracks } from "@/lib/data/tracks";
@@ -45,6 +46,7 @@ export default function HomePage() {
       <Organisers showVolunteers />
       <PartnerStrip />
       <CtaBand />
+      <TermsNote />
     </>
   );
 }
