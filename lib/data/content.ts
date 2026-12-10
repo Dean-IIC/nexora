@@ -84,6 +84,13 @@ export const rules: { title: string; items: string[] }[] = [
     ],
   },
   {
+    title: "Registration & refunds",
+    items: [
+      "The registration fee is non-refundable and registrations cannot be cancelled.",
+      "A team that cannot attend may ask another team to take its place; that team must fill in the registration form with the same UTR.",
+    ],
+  },
+  {
     title: "Building",
     items: [
       "All project work must be done during the 24-hour hacking window.",
@@ -112,6 +119,7 @@ export const rules: { title: string; items: string[] }[] = [
     items: [
       "Be respectful and inclusive — harassment of any kind is not tolerated.",
       "Look after shared equipment and return borrowed hardware.",
+      "Unethical behaviour of any kind will result in disqualification.",
       "Organisers may disqualify any team that violates these rules.",
     ],
   },
